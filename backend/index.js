@@ -30,7 +30,7 @@ async function connectDB() {
       `)
       console.log('Database connected!')
       return
-    } catch (err) {
+    } catch {
       console.log(`DB not ready, retrying... (${i + 1}/10)`)
       await new Promise(r => setTimeout(r, 3000))
     }

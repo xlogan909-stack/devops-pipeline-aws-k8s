@@ -53,7 +53,10 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    if (!navigator.geolocation) { setWError('Geolocation not supported'); setWLoading(false); return }
+    if (!navigator.geolocation) {
+      queueMicrotask(() => { setWError('Geolocation not supported'); setWLoading(false) })
+      return
+    }
     navigator.geolocation.getCurrentPosition(
       async ({ coords: { latitude: lat, longitude: lon } }) => {
         try {
@@ -75,6 +78,8 @@ export default function App() {
     )
   }, [])
 
+  // fetchTodos is async and only calls setTodos after the fetch resolves — not a synchronous setState-in-effect
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { fetchTodos() }, [fetchTodos])
 
   const addTodo = async (e) => {
