@@ -106,11 +106,18 @@ resource "aws_iam_role_policy" "jenkins_policy" {
         Action = [
           "iam:GetRole", "iam:CreateRole", "iam:DeleteRole", "iam:TagRole",
           "iam:PutRolePolicy", "iam:GetRolePolicy", "iam:DeleteRolePolicy",
+          "iam:PassRole"
+        ]
+        Resource = aws_iam_role.jenkins_role.arn
+      },
+      {
+        Effect = "Allow"
+        Action = [
           "iam:CreateInstanceProfile", "iam:GetInstanceProfile", "iam:DeleteInstanceProfile",
           "iam:AddRoleToInstanceProfile", "iam:RemoveRoleFromInstanceProfile",
-          "iam:ListInstanceProfilesForRole", "iam:PassRole"
+          "iam:ListInstanceProfilesForRole"
         ]
-        Resource = "*"
+        Resource = aws_iam_instance_profile.jenkins_profile.arn
       }
     ]
   })
