@@ -78,7 +78,7 @@ resource "aws_iam_role_policy" "jenkins_policy" {
       {
         Effect = "Allow"
         Action = [
-          "ec2:DescribeVpcs", "ec2:DescribeSubnets", "ec2:DescribeImages",
+          "ec2:DescribeVpcs", "ec2:DescribeVpcAttribute", "ec2:DescribeSubnets", "ec2:DescribeImages",
           "ec2:DescribeSecurityGroups", "ec2:DescribeInstances", "ec2:DescribeKeyPairs", "ec2:DescribeTags",
           "ec2:CreateSecurityGroup", "ec2:DeleteSecurityGroup",
           "ec2:AuthorizeSecurityGroupIngress", "ec2:AuthorizeSecurityGroupEgress",
@@ -88,6 +88,16 @@ resource "aws_iam_role_policy" "jenkins_policy" {
           "ec2:CreateTags", "ec2:DeleteTags"
         ]
         Resource = "*"
+      },
+      {
+        Effect = "Allow"
+        Action = [
+          "s3:GetObject", "s3:PutObject", "s3:DeleteObject", "s3:ListBucket"
+        ]
+        Resource = [
+          "arn:aws:s3:::devops-k8s-tfstate-573630261779",
+          "arn:aws:s3:::devops-k8s-tfstate-573630261779/*"
+        ]
       }
     ]
   })
