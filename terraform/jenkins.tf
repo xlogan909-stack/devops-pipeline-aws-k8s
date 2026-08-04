@@ -79,9 +79,9 @@ resource "aws_iam_role_policy" "jenkins_policy" {
         Effect = "Allow"
         Action = [
           "ec2:DescribeVpcs", "ec2:DescribeVpcAttribute", "ec2:DescribeSubnets", "ec2:DescribeImages",
-
           "ec2:DescribeSecurityGroups", "ec2:DescribeSecurityGroupRules", "ec2:DescribeInstances",
-          "ec2:DescribeInstanceTypes", "ec2:DescribeKeyPairs", "ec2:DescribeTags",
+          "ec2:DescribeInstanceTypes", "ec2:DescribeInstanceAttribute", "ec2:DescribeKeyPairs", "ec2:DescribeTags",
+          "ec2:DescribeVolumes", "ec2:DescribeNetworkInterfaces", "ec2:DescribeAvailabilityZones",
           "ec2:CreateSecurityGroup", "ec2:DeleteSecurityGroup",
           "ec2:AuthorizeSecurityGroupIngress", "ec2:AuthorizeSecurityGroupEgress",
           "ec2:RevokeSecurityGroupIngress", "ec2:RevokeSecurityGroupEgress",
@@ -105,7 +105,7 @@ resource "aws_iam_role_policy" "jenkins_policy" {
         Effect = "Allow"
         Action = [
           "iam:GetRole", "iam:CreateRole", "iam:DeleteRole", "iam:TagRole",
-          "iam:PutRolePolicy", "iam:GetRolePolicy", "iam:DeleteRolePolicy",
+          "iam:PutRolePolicy", "iam:GetRolePolicy", "iam:DeleteRolePolicy", "iam:ListRolePolicies",
           "iam:PassRole"
         ]
         Resource = aws_iam_role.jenkins_role.arn
