@@ -68,20 +68,23 @@ resource "aws_iam_role" "jenkins_role" {
 }
 
 
+resource "aws_iam_role_policy_attachment" "jenkins_readonly" {
+  role       = aws_iam_role.jenkins_role.name
+  policy_arn = "arn:aws:iam::aws:policy/ReadOnlyAccess"
+}
+
 resource "aws_iam_role_policy" "jenkins_policy" {
   name = "${var.project_name}-jenkins-policy"
   role = aws_iam_role.jenkins_role.id
 
+  # ReadOnlyAccess (above) covers every Describe/Get/List action. This policy
+  # only needs the actual write actions our terraform config performs.
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
       {
         Effect = "Allow"
         Action = [
-          "ec2:DescribeVpcs", "ec2:DescribeVpcAttribute", "ec2:DescribeSubnets", "ec2:DescribeImages",
-          "ec2:DescribeSecurityGroups", "ec2:DescribeSecurityGroupRules", "ec2:DescribeInstances",
-          "ec2:DescribeInstanceTypes", "ec2:DescribeInstanceAttribute", "ec2:DescribeKeyPairs", "ec2:DescribeTags",
-          "ec2:DescribeVolumes", "ec2:DescribeNetworkInterfaces", "ec2:DescribeAvailabilityZones",
           "ec2:CreateSecurityGroup", "ec2:DeleteSecurityGroup",
           "ec2:AuthorizeSecurityGroupIngress", "ec2:AuthorizeSecurityGroupEgress",
           "ec2:RevokeSecurityGroupIngress", "ec2:RevokeSecurityGroupEgress",
@@ -104,8 +107,8 @@ resource "aws_iam_role_policy" "jenkins_policy" {
       {
         Effect = "Allow"
         Action = [
-          "iam:GetRole", "iam:CreateRole", "iam:DeleteRole", "iam:TagRole",
-          "iam:PutRolePolicy", "iam:GetRolePolicy", "iam:DeleteRolePolicy", "iam:ListRolePolicies",
+          "iam:CreateRole", "iam:DeleteRole", "iam:TagRole",
+          "iam:PutRolePolicy", "iam:DeleteRolePolicy",
           "iam:PassRole"
         ]
         Resource = aws_iam_role.jenkins_role.arn
@@ -113,9 +116,8 @@ resource "aws_iam_role_policy" "jenkins_policy" {
       {
         Effect = "Allow"
         Action = [
-          "iam:CreateInstanceProfile", "iam:GetInstanceProfile", "iam:DeleteInstanceProfile",
-          "iam:AddRoleToInstanceProfile", "iam:RemoveRoleFromInstanceProfile",
-          "iam:ListInstanceProfilesForRole"
+          "iam:CreateInstanceProfile", "iam:DeleteInstanceProfile",
+          "iam:AddRoleToInstanceProfile", "iam:RemoveRoleFromInstanceProfile"
         ]
         Resource = aws_iam_instance_profile.jenkins_profile.arn
       }
