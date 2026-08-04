@@ -105,7 +105,7 @@ stage("Health Check") {
             sh "kubectl rollout status deployment/backend -n todo-app --timeout=120s"
             sh "kubectl rollout status deployment/frontend -n todo-app --timeout=120s"
         }
-        sh "curl -f http://3.6.210.5:32641/ -o /dev/null"
+        sh "curl -f http://172.31.20.188:32641/ -o /dev/null"
     }
 }    }
 
