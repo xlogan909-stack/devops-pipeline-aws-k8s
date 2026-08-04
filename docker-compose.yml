@@ -3,46 +3,60 @@ version: '3.8'
 services:
 
   mysql:
-    image: mysql:latest
+    image: mysql:8.0
     container_name: mysql
     restart: always
     environment:
-      MYSQL_ROOT_PASSWORD: root123
-      MYSQL_DATABASE: mydb
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
     ports:
       - "3306:3306"
     volumes:
-      - /home/ubuntu/data:/var/lib/mysql
+      - mysql_data:/var/lib/mysql
     networks:
-      - my-network
+      - app-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   backend:
-    build: ./backend
+    image: ${DOCKER_HUB_USER}/backend:${BACKEND_VERSION}
     container_name: todo-backend
     restart: always
     environment:
       DB_HOST: mysql
       DB_USER: root
-      DB_PASS: root123
-      DB_NAME: mydb
+      DB_PASS: ${MYSQL_ROOT_PASSWORD}
+      DB_NAME: ${MYSQL_DATABASE}
     ports:
       - "5000:5000"
     depends_on:
-      - mysql
+      mysql:
+        condition: service_healthy
     networks:
-      - my-network
+      - app-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
 
   frontend:
-    build: .
+    image: ${DOCKER_HUB_USER}/frontend:${FRONTEND_VERSION}
     container_name: react-app
     restart: always
     ports:
-      - "5173:5173"
+      - "80:80"
     depends_on:
       - backend
     networks:
-      - my-network
+      - app-network
+
+volumes:
+  mysql_data:
 
 networks:
-  my-network:
+  app-network:
     driver: bridge

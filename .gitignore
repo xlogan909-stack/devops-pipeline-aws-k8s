@@ -22,3 +22,13 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+terraform/generated/
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/tfplan.out
+terraform/crash.log
+
+# k8s secrets with real values — see the .example files for structure
+k8s/app/mysql-secret.yaml
+k8s/sonarqube/secret.yml
