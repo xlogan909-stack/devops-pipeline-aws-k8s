@@ -79,7 +79,9 @@ resource "aws_iam_role_policy" "jenkins_policy" {
         Effect = "Allow"
         Action = [
           "ec2:DescribeVpcs", "ec2:DescribeVpcAttribute", "ec2:DescribeSubnets", "ec2:DescribeImages",
-          "ec2:DescribeSecurityGroups", "ec2:DescribeInstances", "ec2:DescribeKeyPairs", "ec2:DescribeTags",
+
+          "ec2:DescribeSecurityGroups", "ec2:DescribeSecurityGroupRules", "ec2:DescribeInstances",
+          "ec2:DescribeInstanceTypes", "ec2:DescribeKeyPairs", "ec2:DescribeTags",
           "ec2:CreateSecurityGroup", "ec2:DeleteSecurityGroup",
           "ec2:AuthorizeSecurityGroupIngress", "ec2:AuthorizeSecurityGroupEgress",
           "ec2:RevokeSecurityGroupIngress", "ec2:RevokeSecurityGroupEgress",
@@ -98,6 +100,17 @@ resource "aws_iam_role_policy" "jenkins_policy" {
           "arn:aws:s3:::devops-k8s-tfstate-573630261779",
           "arn:aws:s3:::devops-k8s-tfstate-573630261779/*"
         ]
+      },
+      {
+        Effect = "Allow"
+        Action = [
+          "iam:GetRole", "iam:CreateRole", "iam:DeleteRole", "iam:TagRole",
+          "iam:PutRolePolicy", "iam:GetRolePolicy", "iam:DeleteRolePolicy",
+          "iam:CreateInstanceProfile", "iam:GetInstanceProfile", "iam:DeleteInstanceProfile",
+          "iam:AddRoleToInstanceProfile", "iam:RemoveRoleFromInstanceProfile",
+          "iam:ListInstanceProfilesForRole", "iam:PassRole"
+        ]
+        Resource = "*"
       }
     ]
   })

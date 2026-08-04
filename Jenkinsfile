@@ -83,7 +83,7 @@ stage("Terraform Apply"){
     steps{
         dir("terraform"){
             sh "terraform init"
-            sh "terraform apply -auto-approve"
+            sh 'terraform apply -auto-approve -var="allowed_ssh_cidr=157.50.183.92/32"'
         }
         
     }
