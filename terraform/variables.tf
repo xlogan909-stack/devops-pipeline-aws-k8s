@@ -30,7 +30,7 @@ variable "allowed_ssh_cidr" {
 
 variable "jenkins_instance_type" {
   description = "this variable points jenkins instance configuration"
-  default     = "t3.small"
+  default     = "c7i-flex.large"
   type        = string
 }
 

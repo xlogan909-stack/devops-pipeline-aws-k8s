@@ -3,26 +3,32 @@ resource "aws_security_group" "jenkins_sg" {
   description = "Security group for jenkins"
   vpc_id      = data.aws_vpc.default.id
 
-  ingress {
-    description = "ssh from admin ip only"
-    from_port   = 22
-    to_port     = 22
-    protocol    = "tcp"
-    cidr_blocks = [local.my_cidr]
-  }
-  ingress {
-    description = "enabling port 8080 to run jenkins"
-    from_port   = 8080
-    to_port     = 8080
-    protocol    = "tcp"
-    cidr_blocks = [local.my_cidr]
-  }
   egress {
     protocol    = "-1"
     from_port   = 0
     to_port     = 0
     cidr_blocks = ["0.0.0.0/0"]
   }
+}
+
+resource "aws_security_group_rule" "jenkins_ssh_from_admin" {
+  type              = "ingress"
+  from_port         = 22
+  to_port           = 22
+  protocol          = "tcp"
+  security_group_id = aws_security_group.jenkins_sg.id
+  cidr_blocks       = [local.my_cidr]
+  description       = "ssh from admin ip only"
+}
+
+resource "aws_security_group_rule" "jenkins_ui_from_admin" {
+  type              = "ingress"
+  from_port         = 8080
+  to_port           = 8080
+  protocol          = "tcp"
+  security_group_id = aws_security_group.jenkins_sg.id
+  cidr_blocks       = [local.my_cidr]
+  description       = "enabling port 8080 to run jenkins"
 }
 
 resource "aws_instance" "jenkins" {

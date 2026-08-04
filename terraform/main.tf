@@ -76,6 +76,13 @@ resource "aws_security_group" "k8s_cluster" {
     protocol        = "tcp"
     security_groups = [aws_security_group.jenkins_sg.id]
   }
+  ingress {
+    description     = "ingress-nginx http nodeport access from jenkins (health check)"
+    from_port       = 32641
+    to_port         = 32641
+    protocol        = "tcp"
+    security_groups = [aws_security_group.jenkins_sg.id]
+  }
   egress {
     from_port   = 0
     to_port     = 0
