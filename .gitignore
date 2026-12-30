@@ -32,3 +32,5 @@ terraform/crash.log
 # k8s secrets with real values — see the .example files for structure
 k8s/app/mysql-secret.yaml
 k8s/sonarqube/secret.yml
+# local env files
+.env
